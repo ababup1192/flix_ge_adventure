@@ -3,6 +3,7 @@
   "version": 1,
   "//": "X キーで開くメニュー窓。まず「セーブ / ロード」の 2 択、選ぶと 3 枠のスロット画面。タイトルと見出しは World が画面ごとに title と slot0..5 へ流し込む(余りは隠れる)。",
   "defaultFont": "default",
+  "paletteFile": "assets/palette.json",
 
   "palette": {
     "paper":     { "rgb": [0.0, 0.0, 0.533] },

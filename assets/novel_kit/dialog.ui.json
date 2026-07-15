@@ -1,8 +1,9 @@
 {
   "$schema": "../../docs/ui.schema.json",
   "version": 1,
-  "//": "会話窓(640×400 用・PC-98 風の罫線ウィンドウ)。本文は NovelKit.body が RichText.place で描く。クリックで進む(meta: novel/advance)。色は Palette.flix と同じ 16 色から。",
+  "//": "会話窓(640×400 用・PC-98 風の罫線ウィンドウ)。本文は NovelKit.body が RichText.place で描く。クリックで進む(meta: novel/advance)。16 色は paletteFile から、inline はローカル別名だけ。",
   "defaultFont": "default",
+  "paletteFile": "assets/palette.json",
 
   "palette": {
     "paper":  { "rgb": [0.0, 0.0, 0.533] },

@@ -27,6 +27,10 @@ mod Scene {
         entities = List[Entity]  // 部屋の中身(壁・小物・NPC・spot・ドア)
     }
 
+    /// エンティティの kind の一覧。parse の unknown エラーと schema のドリフト検査が同じ表を見る。
+    pub def entityKinds(): List[String] =
+        "wall" :: "prop" :: "npc" :: "door" :: "spot" :: Nil
+
     /// View が描ける小物の種類。ここに無い shape は parse で断る(実行時に黙って消えない)。
     pub def propShapes(): List[String] =
         "table" :: "counter" :: "plant" :: "crate" :: "lamp" :: "rug" :: "trashcan" :: "bag" :: "window" :: "coin" :: Nil
@@ -35,8 +39,8 @@ mod Scene {
 
     pub def parse(json: Json): Result[JsonError, Room] =
         forM (
-            top      <- JsonDoc.asObject("scene", json);
-            _v       <- JsonDoc.checkVersion("scene", top);
+            top      <- JsonCompat.asObject("scene", json);
+            _v       <- JsonCompat.checkVersion("scene", top);
             name     <- (JsonCompat.getAtKey(Root, "name", top): Result[JsonError, String]);
             label    <- (JsonCompat.getAtKey(Root, "label", top): Result[JsonError, String]);
             entry    <- JsonCompat.atNode(name, vec2At("spawn", top));
@@ -58,7 +62,7 @@ mod Scene {
 
     def parseEntity(json: Json): Result[JsonError, Entity] =
         forM (
-            m    <- JsonDoc.asObject("entity", json);
+            m    <- JsonCompat.asObject("entity", json);
             kind <- (JsonCompat.getAtKey(Root, "kind", m): Result[JsonError, String]);
             e    <- parseKind(kind, m)
         ) yield e
@@ -66,11 +70,11 @@ mod Scene {
     def parseKind(kind: String, m: Map[String, Json]): Result[JsonError, Entity] =
         match kind {
             case "wall" => forM (
-                x <- JsonDoc.numAt("x", m); y <- JsonDoc.numAt("y", m);
-                w <- JsonDoc.numAt("w", m); h <- JsonDoc.numAt("h", m)
+                x <- JsonCompat.numAt("x", m); y <- JsonCompat.numAt("y", m);
+                w <- JsonCompat.numAt("w", m); h <- JsonCompat.numAt("h", m)
             ) yield Entity.Wall({ x = x, y = y, w = w, h = h })
             case "prop" => forM (
-                x     <- JsonDoc.numAt("x", m); y <- JsonDoc.numAt("y", m);
+                x     <- JsonCompat.numAt("x", m); y <- JsonCompat.numAt("y", m);
                 shape <- (JsonCompat.getAtKey(Root, "shape", m): Result[JsonError, String]);
                 _ok   <- if (List.memberOf(shape, propShapes())) Ok(())
                          else Err(JsonCompat.jsonError(Root, Set#{
@@ -79,26 +83,27 @@ mod Scene {
                 flag  <- (JsonCompat.getAtKeyOpt(Root, "flag", m): Result[JsonError, Option[String]])
             ) yield Entity.Prop({ x = x, y = y, shape = shape, flag = flag })
             case "npc" => forM (
-                x      <- JsonDoc.numAt("x", m); y <- JsonDoc.numAt("y", m);
+                x      <- JsonCompat.numAt("x", m); y <- JsonCompat.numAt("y", m);
                 name   <- (JsonCompat.getAtKey(Root, "name", m): Result[JsonError, String]);
                 dialog <- (JsonCompat.getAtKey(Root, "dialog", m): Result[JsonError, String]);
                 sprite <- (JsonCompat.getAtKey(Root, "sprite", m): Result[JsonError, String])
             ) yield Entity.Npc({ x = x, y = y, name = name, dialog = dialog, sprite = sprite })
             case "door" => forM (
-                x    <- JsonDoc.numAt("x", m); y <- JsonDoc.numAt("y", m);
-                w    <- JsonDoc.numAt("w", m); h <- JsonDoc.numAt("h", m);
+                x    <- JsonCompat.numAt("x", m); y <- JsonCompat.numAt("y", m);
+                w    <- JsonCompat.numAt("w", m); h <- JsonCompat.numAt("h", m);
                 goto <- (JsonCompat.getAtKey(Root, "goto", m): Result[JsonError, String]);
                 at   <- vec2At("at", m);
                 flag <- (JsonCompat.getAtKeyOpt(Root, "flag", m): Result[JsonError, Option[String]])
             ) yield Entity.Door({ x = x, y = y, w = w, h = h, goto = goto, at = at, flag = flag })
             case "spot" => forM (
-                x      <- JsonDoc.numAt("x", m); y <- JsonDoc.numAt("y", m);
-                w      <- JsonDoc.numAt("w", m); h <- JsonDoc.numAt("h", m);
+                x      <- JsonCompat.numAt("x", m); y <- JsonCompat.numAt("y", m);
+                w      <- JsonCompat.numAt("w", m); h <- JsonCompat.numAt("h", m);
                 dialog <- (JsonCompat.getAtKey(Root, "dialog", m): Result[JsonError, String]);
                 until  <- (JsonCompat.getAtKeyOpt(Root, "until", m): Result[JsonError, Option[String]])
             ) yield Entity.Spot({ x = x, y = y, w = w, h = h, dialog = dialog, until = until })
             case unknown =>
-                Err(JsonCompat.jsonError(Root, Set#{"unknown entity kind '${unknown}' (known: wall, prop, npc, door, spot)"}))
+                Err(JsonCompat.jsonError(Root, Set#{
+                    "unknown entity kind '${unknown}' (known: ${String.intercalate(", ", entityKinds())})"}))
         }
 
     /// 部屋の薄暗さ(省略時 0)。0〜1 の外は書き損じとして断る。
@@ -113,8 +118,8 @@ mod Scene {
     def vec2At(key: String, m: Map[String, Json]): Result[JsonError, Vec2.Vec2] =
         forM (
             o <- (JsonCompat.getAtKey(Root, key, m): Result[JsonError, Map[String, Json]]);
-            x <- JsonDoc.numAt("x", o);
-            y <- JsonDoc.numAt("y", o)
+            x <- JsonCompat.numAt("x", o);
+            y <- JsonCompat.numAt("y", o)
         ) yield ({ x = x, y = y }: Vec2.Vec2)
 
     // ── load(IO はここだけ。全部屋を起動時に読む — 遷移は純粋) ──
@@ -134,7 +139,7 @@ mod Scene {
         }
 
     def readRoom(path: String): Result[JsonError, Room] \ Fs.FileRead =
-        JsonDoc.readJson(path) |> Result.flatMap(json -> parse(json))
+        JsonCompat.readJson(path) |> Result.flatMap(json -> parse(json))
 
     /// npc が参照するスプライト名で chara.json に無いもの(部屋名付きで列挙)。
     pub def missingSprites(known: Set[String], rooms: Map[String, Room]): List[String] =

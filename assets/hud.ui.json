@@ -3,6 +3,7 @@
   "version": 1,
   "//": "画面上端の場所バナー。部屋名は World が毎フレーム setText で流し込む(持ち物は inventory.ui.json の独立パネルへ)。",
   "defaultFont": "default",
+  "paletteFile": "assets/palette.json",
 
   "palette": {
     "band":  { "rgb": [0.0, 0.0, 0.067] },

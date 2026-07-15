@@ -15,10 +15,10 @@ flix_game_engine の **scene.json(部屋のエンティティ配置を JSON で�
 devbox run make run
 ```
 
-- **矢印キー** … 歩く(壁ずり移動)。ドアの光る場所で隣の部屋へ
-- **Z / クリック** … 近くの NPC・調べられる場所に話しかける・会話を進める。
-  選択肢は**矢印カーソル + Z** でもクリックでも選べる
-- **C** … 「もちもの」パネルの開閉。**左右 + Z** かクリックで持ち物を選ぶ
+- **矢印キー / WASD** … 歩く(壁ずり移動)。ドアの光る場所で隣の部屋へ
+- **Z / Enter / クリック** … 近くの NPC・調べられる場所に話しかける・会話を進める。
+  選択肢は**矢印(または WASD)カーソル + Z / Enter** でもクリックでも選べる
+- **C** … 「もちもの」パネルの開閉。**矢印 + Z / Enter** かクリックで持ち物を選ぶ
   (アイコンは `assets/items.json` の宣言。C / X / Esc で閉じる)
 - **X** … メニュー(セーブ / ロードを選んでから 3 枠)。どこでもセーブでき、`saves/slotN.json` に残る
 - **F1** … `assets/scenes/*.scene.json`・`assets/chara.json`・`assets/items.json`・
@@ -84,6 +84,6 @@ devbox run make run
 ## 注記
 
 - エンジンはローカルの `flix_game_engine`(未リリース 0.3.2)に symlink 依存しています
-- ディザは striped 修飾ではなく**実ジオメトリの走査線**で描いています — striped は GL 専用で
-  ヘッドレス bake(SoftRaster)に映らないため、両方で同じ絵になる形を選びました
+- ディザ(走査線・rug の帯)は **Render.striped 修飾**で描いています — striped / checker は
+  GL とヘッドレス bake(SoftRaster)の両対応になったので、床は box 1 個 + 横縞で済みます
 - ゲーム側の `mod Sprite` はエンジンの同名モジュールと衝突するため `CharaSprite` にしています

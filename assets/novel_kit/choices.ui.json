@@ -3,6 +3,7 @@
   "version": 1,
   "//": "選択肢パネル(640×400 用)。チップは wrap で折り返す。項目は UiSlots が slot0..slot5 へ流し込む。",
   "defaultFont": "default",
+  "paletteFile": "assets/palette.json",
 
   "palette": {
     "paper":     { "rgb": [0.0, 0.0, 0.533] },

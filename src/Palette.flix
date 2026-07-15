@@ -1,5 +1,6 @@
 // Palette — PC-98 風の固定 16 色。ゲーム側(scene.json / chara.json の "@名前"・床)は
-// 必ずここから引く。assets/*.ui.json 側の palette も同じ値で書く(二重管理は既知の課題)。
+// 必ずここから引く。ui.json 側は assets/palette.json(同じ 16 色)を paletteFile で参照し、
+// 値のずれは TestPalette が検査する。
 
 mod Palette {
     use Util.Json.Json

@@ -27,7 +27,6 @@ mod World {
         inv = List[String],                   // 持ち物(表示順を保つので List)
         selected = Option[String],            // 選択中の持ち物(枠をクリックでハイライト)
         cursor = Int32,                       // 選択肢のカーソル位置
-        mouse = Vec2.Vec2,                    // 前フレームのマウス位置(動いたかの判定に使う)
         menu = Option[Menu],                  // 開いているメニューの画面(閉じは None)
         invOpen = Bool                        // もちものパネルの開閉(C キー)
     }
@@ -40,7 +39,7 @@ mod World {
         { rooms = rooms, sprites = sprites, icons = icons, room = "cafe", player = entry,
           facing = { x = 0.0, y = 1.0 },
           talking = None, kit = NovelKit.closed(), ui = ui, docError = None,
-          flags = Set.empty(), inv = Nil, selected = None, cursor = 0, mouse = Vec2.zero(),
+          flags = Set.empty(), inv = Nil, selected = None, cursor = 0,
           menu = None, invOpen = false }
 
     /// いまの部屋(rooms に無ければ空部屋 — F1 で部屋を消しても落ちない)。
@@ -106,9 +105,8 @@ mod World {
 
     /// もちもののカーソルを delta だけ動かす(持ち物の数で回る)。パネルが閉じていれば何もしない。
     pub def invCursor(delta: Int32, world: World): World =
-        let n = List.length(world#inv);
-        if (not world#invOpen or n <= 0) world
-        else { cursor = Int32.modulo(world#cursor + delta + n, n) | world }
+        if (not world#invOpen) world
+        else { cursor = UiMenu.moveCursor(delta, List.length(world#inv), world#cursor) | world }
 
     /// 移動(会話中・メニュー中・もちものパネル中は歩かない)。ドアに重なれば遷移。
     pub def walk(input: Vec2.Vec2, dt: Float64, world: World): World =
@@ -213,8 +211,7 @@ mod World {
         if (not NovelKit.isAsking(world#kit)) world
         else {
             let n = world#kit#choices |> Option.map(List.length) |> Option.getWithDefault(0);
-            if (n <= 0) world
-            else { cursor = Int32.modulo(world#cursor + delta + n, n) | world }
+            { cursor = UiMenu.moveCursor(delta, n, world#cursor) | world }
         }
 
     // ── メニュー(セーブ/ロード) ──
@@ -291,9 +288,7 @@ mod World {
 
     /// メニューのカーソルを delta だけ動かす(いまの画面の行数で回る)。閉じていれば何もしない。
     pub def menuCursor(delta: Int32, world: World): World =
-        let n = menuCount(world);
-        if (n <= 0) world
-        else { cursor = Int32.modulo(world#cursor + delta + n, n) | world }
+        { cursor = UiMenu.moveCursor(delta, menuCount(world), world#cursor) | world }
 
     /// メニューの行 i を実行する。Pick はスロット画面へ、SaveSlots は書いて
     /// 見出しを更新(画面はそのまま)、LoadSlots はあれば復元して閉じる(からっぽは何もしない)。

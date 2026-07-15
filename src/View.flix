@@ -17,16 +17,14 @@ mod View {
             :: TextDraw.errorBanner(ctx#atlas, world#docError)
             :: Nil)
 
-    /// 床: 部屋の宣言色 + 走査線(PC-98 のディザ風)。走査線は細い box の実ジオメトリで
-    /// 描く — striped 修飾は GL 専用で SoftRaster(bake)に映らないため、両方で同じ絵になる形を選ぶ。
+    /// 床: 部屋の宣言色 + 薄い横縞のディザ模様(従来の見た目)。ブラウン管らしさ
+    /// (RGB サブピクセル + 走査線)は各ドットに乗算で作用するポストプロセスの領分 —
+    /// エンジンの画面効果パス(計画中)で入れる。
     def floor(room: Scene.Room): List[Render.PlacedItem] =
-        let base = ({ at = { x = 0.0, y = 40.0 },
-                      item = Render.box({ x = 640.0, y = 360.0 }, room#floor, 0) });
-        let lines = List.range(0, 60) |> List.map(i -> {
-            at = { x = 0.0, y = 40.0 + Int32.toFloat64(i) * 6.0 },
-            item = Render.box({ x = 640.0, y = 1.0 }, Palette.black(), 1) |> Render.fade(0.22f32)
-        });
-        base :: lines
+        ({ at = { x = 0.0, y = 40.0 },
+           item = Render.box({ x = 640.0, y = 360.0 }, room#floor, 0)
+               |> Render.striped({ color = Palette.black(), alpha = 0.22f32,
+                                   width = 1.0, period = 6.0, dir = 1 }) }) :: Nil
 
     /// 薄暗い部屋は遊び場全体に黒を薄く重ねる。z はキャラの奥行き(最大 90)より上、
     /// Z 吹き出し(93)と UI(95〜)より下。
@@ -90,11 +88,14 @@ mod View {
                 let mat = { at = { x = c#x - 34.0, y = c#y - 20.0 },
                             item = Render.box({ x = 68.0, y = 40.0 }, Palette.magenta(), 2)
                                 |> Render.outline(Palette.pink(), 1.0) };
-                let bands = List.range(0, 4) |> List.map(i -> {
-                    at = { x = c#x - 30.0, y = c#y - 14.0 + Int32.toFloat64(i) * 9.0 },
-                    item = Render.box({ x = 60.0, y = 3.0 }, Palette.purple(), 3)
-                });
-                mat :: bands
+                // 紫の帯 4 本: 透明 box に横縞(9px ピッチ・太さ 3)。縞は box 中心が位相の
+                // 原点なので、高さ 36(= ピッチ×4)にすると元の帯位置とぴったり揃う。
+                let bands = { at = { x = c#x - 30.0, y = c#y - 14.0 },
+                              item = Render.box({ x = 60.0, y = 36.0 }, Palette.purple(), 3)
+                                  |> Render.fade(0.0f32)
+                                  |> Render.striped({ color = Palette.purple(), alpha = 1.0f32,
+                                                      width = 3.0, period = 9.0, dir = 1 }) };
+                mat :: bands :: Nil
             case "trashcan" =>
                 boxAtOutlined(c, { x = 18.0, y = 20.0 }, Palette.silver(), z)
                     :: boxAtOutlined({ x = c#x, y = c#y - 11.0 }, { x = 20.0, y = 4.0 }, Palette.gray(), z + 1)

@@ -21,12 +21,16 @@ mod CharaSprite {
     /// 名前 → パーツ列。chara.json の "sprites" と同じ形。
     pub type alias Sheet = Map[String, List[Part]]
 
+    /// パーツの種類の一覧。parse の unknown エラーと schema のドリフト検査が同じ表を見る。
+    pub def partKinds(): List[String] =
+        "box" :: "circle" :: "line" :: Nil
+
     // ── parse(純粋) ──
 
     pub def parse(json: Json): Result[JsonError, Sheet] =
         forM (
-            top   <- JsonDoc.asObject("chara", json);
-            _v    <- JsonDoc.checkVersion("chara", top);
+            top   <- JsonCompat.asObject("chara", json);
+            _v    <- JsonCompat.checkVersion("chara", top);
             sheet <- spritesAt(top)
         ) yield sheet
 
@@ -54,7 +58,7 @@ mod CharaSprite {
 
     def parsePart(json: Json): Result[JsonError, Part] =
         forM (
-            m    <- JsonDoc.asObject("part", json);
+            m    <- JsonCompat.asObject("part", json);
             kind <- (JsonCompat.getAtKey(Root, "part", m): Result[JsonError, String]);
             p    <- parseKind(kind, m)
         ) yield p
@@ -62,30 +66,31 @@ mod CharaSprite {
     def parseKind(kind: String, m: Map[String, Json]): Result[JsonError, Part] =
         match kind {
             case "box" => forM (
-                dx      <- JsonDoc.numAt("dx", m); dy <- JsonDoc.numAt("dy", m);
-                w       <- JsonDoc.numAt("w", m);  h  <- JsonDoc.numAt("h", m);
+                dx      <- JsonCompat.numAt("dx", m); dy <- JsonCompat.numAt("dy", m);
+                w       <- JsonCompat.numAt("w", m);  h  <- JsonCompat.numAt("h", m);
                 color   <- Palette.colorAt("color", m);
-                rounded <- JsonDoc.numOr("rounded", 0.0, m);
+                rounded <- JsonCompat.numOr("rounded", 0.0, m);
                 outline <- outlineAt(m);
                 dz      <- dzAt(m); fade <- fadeAt(m); facing <- facingAt(m)
             ) yield Part.Box({ dx = dx, dy = dy, w = w, h = h, color = color, rounded = rounded,
                                outline = outline, dz = dz, fade = fade, facing = facing })
             case "circle" => forM (
-                dx    <- JsonDoc.numAt("dx", m); dy <- JsonDoc.numAt("dy", m);
-                r     <- JsonDoc.numAt("r", m);
+                dx    <- JsonCompat.numAt("dx", m); dy <- JsonCompat.numAt("dy", m);
+                r     <- JsonCompat.numAt("r", m);
                 color <- Palette.colorAt("color", m);
                 dz    <- dzAt(m); fade <- fadeAt(m)
             ) yield Part.Circle({ dx = dx, dy = dy, r = r, color = color, dz = dz, fade = fade })
             case "line" => forM (
-                dx    <- JsonDoc.numAt("dx", m); dy <- JsonDoc.numAt("dy", m);
-                tx    <- JsonDoc.numAt("tx", m); ty <- JsonDoc.numAt("ty", m);
-                width <- JsonDoc.numAt("width", m);
+                dx    <- JsonCompat.numAt("dx", m); dy <- JsonCompat.numAt("dy", m);
+                tx    <- JsonCompat.numAt("tx", m); ty <- JsonCompat.numAt("ty", m);
+                width <- JsonCompat.numAt("width", m);
                 color <- Palette.colorAt("color", m);
                 dz    <- dzAt(m); fade <- fadeAt(m)
             ) yield Part.Line({ dx = dx, dy = dy, tx = tx, ty = ty, width = width,
                                 color = color, dz = dz, fade = fade })
             case unknown =>
-                Err(JsonCompat.jsonError(Root, Set#{"unknown part '${unknown}' (known: box, circle, line)"}))
+                Err(JsonCompat.jsonError(Root, Set#{
+                    "unknown part '${unknown}' (known: ${String.intercalate(", ", partKinds())})"}))
         }
 
     def dzAt(m: Map[String, Json]): Result[JsonError, Int32] =
@@ -93,13 +98,13 @@ mod CharaSprite {
             |> Result.map(Option.getWithDefault(0))
 
     def fadeAt(m: Map[String, Json]): Result[JsonError, Float32] =
-        JsonDoc.numOr("fade", 1.0, m) |> Result.map(Float64.truncateToFloat32)
+        JsonCompat.numOr("fade", 1.0, m) |> Result.map(Float64.truncateToFloat32)
 
     /// 視線への追従倍率(目のようなパーツだけが持つ)。無ければ動かない。
     def facingAt(m: Map[String, Json]): Result[JsonError, Vec2.Vec2] =
         match Map.get("facing", m) {
             case None => Ok(Vec2.zero())
-            case Some(JObject(o)) => forM (x <- JsonDoc.numAt("x", o); y <- JsonDoc.numAt("y", o))
+            case Some(JObject(o)) => forM (x <- JsonCompat.numAt("x", o); y <- JsonCompat.numAt("y", o))
                                      yield ({ x = x, y = y }: Vec2.Vec2)
             case Some(_) => Err(JsonCompat.jsonError(Root, Set#{"facing must be { x, y }"}))
         }
@@ -113,7 +118,7 @@ mod CharaSprite {
     // ── load(IO はここだけ) ──
 
     pub def load(path: String): Result[JsonError, Sheet] \ Fs.FileRead =
-        JsonDoc.readJson(path) |> Result.flatMap(json -> parse(json))
+        JsonCompat.readJson(path) |> Result.flatMap(json -> parse(json))
 
     pub def loadOrBug(path: String): Sheet \ Fs.FileRead =
         match load(path) {

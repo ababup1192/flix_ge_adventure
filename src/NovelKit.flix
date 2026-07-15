@@ -23,8 +23,10 @@ mod NovelKit {
 
     /// 1 行しゃべって、読み終えたら選択肢を出す。
     pub def ask(speaker: String, text: String, entries: List[UiSlots.Entry]): Kit =
-        { dialog = UiDialog.openWith({ speaker = speaker, body = RichText.plain(text) :: Nil } :: Nil),
-          choices = Some(entries) }
+        // スロットは 6 枠しか無い。あふれた選択肢は黙って隠れて選べなくなるので、書いた時点で断る。
+        if (List.length(entries) > 6) bug!("novel choices overflow: max 6, got ${List.length(entries)}")
+        else { dialog = UiDialog.openWith({ speaker = speaker, body = RichText.plain(text) :: Nil } :: Nil),
+               choices = Some(entries) }
 
     /// 毎フレームの文字送り。
     pub def step(dt: Float64, kit: Kit): Kit =

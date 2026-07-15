@@ -3,6 +3,7 @@
   "version": 1,
   "//": "C キーで開くもちものパネル。枠は World が slot0..4 へ流し込み、アイコンは View が items.json から重ね描きする。slot i の中心 = (444 + i*36, 89) — panel [408,52] + pad 左 20/上 6 + タイトル 11 + gap 4 + 32/2。View.invIcons と対。",
   "defaultFont": "default",
+  "paletteFile": "assets/palette.json",
 
   "palette": {
     "paper":     { "rgb": [0.0, 0.0, 0.533] },
