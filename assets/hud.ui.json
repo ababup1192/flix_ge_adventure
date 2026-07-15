@@ -1,0 +1,24 @@
+{
+  "$schema": "../docs/ui.schema.json",
+  "version": 1,
+  "//": "画面上端の場所バナー。部屋名は World が毎フレーム setText で流し込む(持ち物は inventory.ui.json の独立パネルへ)。",
+  "defaultFont": "default",
+
+  "palette": {
+    "band":  { "rgb": [0.0, 0.0, 0.067] },
+    "frame": { "rgb": [0.533, 0.533, 0.667] },
+    "label": { "rgb": [0.933, 0.933, 1.0] }
+  },
+
+  "root": {
+    "name": "hud",
+    "children": [
+      { "name": "banner", "widget": "box", "abs": [0, 0], "width": 640, "height": 40,
+        "color": "@band", "borderWidth": 1, "borderColor": "@frame", "zIndex": 95,
+        "dir": "column", "mainAlign": "center", "crossAlign": "center",
+        "children": [
+          { "name": "label", "widget": "text", "text": "", "fontSize": 12,
+            "tint": "@label", "zIndex": 96 } ] }
+    ]
+  }
+}

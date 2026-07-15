@@ -1,0 +1,46 @@
+{
+  "$schema": "../docs/ui.schema.json",
+  "version": 1,
+  "//": "C キーで開くもちものパネル。枠は World が slot0..4 へ流し込み、アイコンは View が items.json から重ね描きする。slot i の中心 = (444 + i*36, 89) — panel [408,52] + pad 左 20/上 6 + タイトル 11 + gap 4 + 32/2。View.invIcons と対。",
+  "defaultFont": "default",
+
+  "palette": {
+    "paper":     { "rgb": [0.0, 0.0, 0.533] },
+    "frame":     { "rgb": [0.933, 0.933, 1.0] },
+    "chip":      { "rgb": [0.0, 0.0, 0.067] },
+    "chipEdge":  { "rgb": [0.533, 0.533, 0.667] },
+    "hoverEdge": { "rgb": [0.933, 0.867, 0.267] },
+    "label":     { "rgb": [0.933, 0.933, 1.0] }
+  },
+
+  "templates": {
+    "islot": { "widget": "box", "width": 32, "height": 32, "visible": false,
+               "color": "@chip", "borderWidth": 1, "borderColor": "@chipEdge",
+               "hover": { "borderColor": "@hoverEdge" },
+               "zIndex": 121 }
+  },
+
+  "root": {
+    "name": "inventory", "visible": false,
+    "children": [
+      { "name": "panel", "widget": "box", "abs": [408, 52], "width": 216, "height": 76,
+        "color": "@paper", "alpha": 0.94, "borderWidth": 1, "borderColor": "@frame",
+        "dir": "column", "pad": [20, 6, 20, 6], "gap": 4, "zIndex": 120,
+        "children": [
+          { "name": "title", "widget": "text", "text": "もちもの", "fontSize": 8,
+            "tint": "@label", "zIndex": 122 },
+          { "name": "row", "widget": "box", "width": 176, "height": 32,
+            "color": "@paper", "alpha": 0.0, "dir": "row", "gap": 4, "zIndex": 120,
+            "children": [
+              { "name": "slot0", "use": "islot" },
+              { "name": "slot1", "use": "islot" },
+              { "name": "slot2", "use": "islot" },
+              { "name": "slot3", "use": "islot" },
+              { "name": "slot4", "use": "islot" }
+            ] },
+          { "name": "caption", "widget": "text", "text": "", "fontSize": 8,
+            "tint": "@label", "zIndex": 122 }
+        ] }
+    ]
+  }
+}

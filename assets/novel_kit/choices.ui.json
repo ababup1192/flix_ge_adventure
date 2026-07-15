@@ -1,0 +1,44 @@
+{
+  "$schema": "../../docs/ui.schema.json",
+  "version": 1,
+  "//": "選択肢パネル(640×400 用)。チップは wrap で折り返す。項目は UiSlots が slot0..slot5 へ流し込む。",
+  "defaultFont": "default",
+
+  "palette": {
+    "paper":     { "rgb": [0.0, 0.0, 0.533] },
+    "frame":     { "rgb": [0.933, 0.933, 1.0] },
+    "chip":      { "rgb": [0.0, 0.0, 0.067] },
+    "chipEdge":  { "rgb": [0.533, 0.533, 0.667] },
+    "chipHover": { "rgb": [0.133, 0.267, 0.8] },
+    "hoverEdge": { "rgb": [0.933, 0.867, 0.267] },
+    "label":     { "rgb": [0.933, 0.933, 1.0] }
+  },
+
+  "templates": {
+    "chip": { "widget": "box", "width": 190, "height": 18, "visible": false,
+              "color": "@chip", "borderWidth": 1, "borderColor": "@chipEdge",
+              "hover": { "color": "@chipHover", "borderColor": "@hoverEdge" },
+              "zIndex": 111,
+              "dir": "column", "mainAlign": "center", "crossAlign": "center",
+              "children": [
+                { "name": "label", "widget": "text", "text": "", "fontSize": 10,
+                  "tint": "@label", "zIndex": 112 } ] }
+  },
+
+  "root": {
+    "name": "novel_choices", "visible": false,
+    "children": [
+      { "name": "panel", "widget": "box", "abs": [16, 244], "width": 608, "height": 62,
+        "color": "@paper", "alpha": 0.94, "borderWidth": 1, "borderColor": "@frame",
+        "dir": "row", "wrap": true, "pad": [8, 8, 8, 8], "gap": 8, "zIndex": 110,
+        "children": [
+          { "name": "slot0", "use": "chip" },
+          { "name": "slot1", "use": "chip" },
+          { "name": "slot2", "use": "chip" },
+          { "name": "slot3", "use": "chip" },
+          { "name": "slot4", "use": "chip" },
+          { "name": "slot5", "use": "chip" }
+        ] }
+    ]
+  }
+}

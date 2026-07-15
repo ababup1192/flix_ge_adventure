@@ -1,0 +1,57 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "chara.schema.json",
+  "title": "flix_pc98_adventure chara",
+  "description": "キャラの見た目の宣言。パーツを足元中心からのオフセットで重ねる。'//' で始まるキーはコメント。",
+  "type": "object",
+  "properties": {
+    "$schema": { "type": "string" },
+    "version": { "type": "integer", "enum": [1] },
+    "sprites": {
+      "type": "object",
+      "description": "名前 → パーツ列。scene.json の npc の sprite が参照する。'player' は必須",
+      "patternProperties": { "^//": {} },
+      "additionalProperties": { "type": "array", "items": { "$ref": "#/$defs/part" } }
+    }
+  },
+  "required": ["sprites"],
+  "patternProperties": { "^//": {} },
+  "$defs": {
+    "point": {
+      "type": "object",
+      "properties": { "x": { "type": "number" }, "y": { "type": "number" } },
+      "required": ["x", "y"]
+    },
+    "paletteColor": { "type": "string", "pattern": "^@.+$",
+                      "description": "\"@名前\" — Palette.flix の 16 色(black/navy/blue/cyan/aqua/green/lime/red/orange/yellow/magenta/pink/purple/gray/silver/white)" },
+    "part": {
+      "type": "object",
+      "properties": {
+        "part": { "type": "string", "enum": ["box", "circle", "line"] },
+        "dx": { "type": "number", "description": "足元中心からの横ずれ" },
+        "dy": { "type": "number", "description": "足元中心からの縦ずれ(上がマイナス)" },
+        "dz": { "type": "integer", "description": "奥行きからのずれ(重なり順)" },
+        "color": { "$ref": "#/$defs/paletteColor" },
+        "fade": { "type": "number", "minimum": 0, "maximum": 1, "description": "透明度(1 = 不透明)" },
+        "w": { "type": "number" }, "h": { "type": "number" },
+        "rounded": { "type": "number", "description": "box の角丸半径" },
+        "outline": { "$ref": "#/$defs/paletteColor", "description": "box の 1px 枠線の色" },
+        "facing": { "$ref": "#/$defs/point", "description": "視線への追従倍率(目のようなパーツ用)" },
+        "r": { "type": "number", "description": "circle の半径" },
+        "tx": { "type": "number", "description": "line の終点(足元中心からのずれ)" },
+        "ty": { "type": "number" },
+        "width": { "type": "number", "description": "line の太さ" }
+      },
+      "required": ["part", "dx", "dy", "color"],
+      "patternProperties": { "^//": {} },
+      "allOf": [
+        { "if": { "properties": { "part": { "const": "box" } } },
+          "then": { "required": ["w", "h"] } },
+        { "if": { "properties": { "part": { "const": "circle" } } },
+          "then": { "required": ["r"] } },
+        { "if": { "properties": { "part": { "const": "line" } } },
+          "then": { "required": ["tx", "ty", "width"] } }
+      ]
+    }
+  }
+}

@@ -1,0 +1,52 @@
+{
+  "$schema": "../../docs/scene.schema.json",
+  "version": 1,
+  "//": "夜のうら路地。上下の建物に挟まれた幅 150px の通路で、左のドアで喫茶店に戻る。",
+  "name": "street",
+  "label": "うら路地",
+  "floor": "@navy",
+  "shade": 0.35,
+  "spawn": { "x": 80, "y": 200 },
+  "entities": [
+    { "//": "上の建物(y40..150)。倉庫の裏口のくぼみ(x300..340)だけ薄く残す",
+      "kind": "wall", "x": 0,   "y": 40,  "w": 300, "h": 110 },
+    { "kind": "wall", "x": 340, "y": 40,  "w": 300, "h": 110 },
+    { "kind": "wall", "x": 300, "y": 40,  "w": 40,  "h": 96 },
+
+    { "//": "下の建物(y300..400)",
+      "kind": "wall", "x": 0,   "y": 300, "w": 640, "h": 100 },
+
+    { "//": "通路の左右の縁(左は喫茶店ドアの分だけ開ける)",
+      "kind": "wall", "x": 0,   "y": 150, "w": 14,  "h": 10 },
+    { "kind": "wall", "x": 0,   "y": 240, "w": 14,  "h": 60 },
+    { "kind": "wall", "x": 626, "y": 150, "w": 14,  "h": 150 },
+
+    { "//": "建物の窓明かり(上の建物の壁面と下の建物の屋根ぎわ)",
+      "kind": "prop", "x": 120, "y": 120, "shape": "window" },
+    { "kind": "prop", "x": 200, "y": 118, "shape": "window" },
+    { "kind": "prop", "x": 480, "y": 120, "shape": "window" },
+    { "kind": "prop", "x": 560, "y": 118, "shape": "window" },
+    { "kind": "prop", "x": 200, "y": 330, "shape": "window" },
+    { "kind": "prop", "x": 440, "y": 332, "shape": "window" },
+
+    { "//": "建物ぎわのゴミ置き場と路地の小物",
+      "kind": "prop", "x": 60,  "y": 168, "shape": "trashcan" },
+    { "kind": "prop", "x": 86,  "y": 172, "shape": "bag" },
+    { "kind": "prop", "x": 600, "y": 284, "shape": "trashcan" },
+    { "kind": "prop", "x": 574, "y": 288, "shape": "bag" },
+    { "kind": "prop", "x": 250, "y": 170, "shape": "crate" },
+    { "kind": "prop", "x": 560, "y": 170, "shape": "lamp" },
+    { "kind": "prop", "x": 180, "y": 288, "shape": "plant" },
+
+    { "kind": "npc",  "x": 460, "y": 280, "name": "ねこ", "dialog": "cat", "sprite": "cat" },
+
+    { "kind": "door", "x": 0, "y": 160, "w": 14, "h": 80,
+      "goto": "cafe", "at": { "x": 580, "y": 200 } },
+
+    { "//": "倉庫への裏口。上の建物のくぼみに埋まっていて、door_open が立つまで壁扱い",
+      "kind": "door", "x": 300, "y": 136, "w": 40, "h": 14, "flag": "door_open",
+      "goto": "storeroom", "at": { "x": 320, "y": 340 } },
+    { "//": "開いたら(door_open)調べる判定ごと消える",
+      "kind": "spot", "x": 295, "y": 150, "w": 50, "h": 26, "dialog": "backdoor", "until": "door_open" }
+  ]
+}

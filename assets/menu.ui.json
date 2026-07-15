@@ -1,0 +1,47 @@
+{
+  "$schema": "../docs/ui.schema.json",
+  "version": 1,
+  "//": "X キーで開くメニュー窓。まず「セーブ / ロード」の 2 択、選ぶと 3 枠のスロット画面。タイトルと見出しは World が画面ごとに title と slot0..5 へ流し込む(余りは隠れる)。",
+  "defaultFont": "default",
+
+  "palette": {
+    "paper":     { "rgb": [0.0, 0.0, 0.533] },
+    "frame":     { "rgb": [0.933, 0.933, 1.0] },
+    "chip":      { "rgb": [0.0, 0.0, 0.067] },
+    "chipEdge":  { "rgb": [0.533, 0.533, 0.667] },
+    "chipHover": { "rgb": [0.133, 0.267, 0.8] },
+    "hoverEdge": { "rgb": [0.933, 0.867, 0.267] },
+    "label":     { "rgb": [0.933, 0.933, 1.0] }
+  },
+
+  "templates": {
+    "row": { "widget": "box", "width": 276, "height": 20, "visible": false,
+             "color": "@chip", "borderWidth": 1, "borderColor": "@chipEdge",
+             "hover": { "color": "@chipHover", "borderColor": "@hoverEdge" },
+             "zIndex": 121,
+             "dir": "column", "mainAlign": "center", "crossAlign": "center",
+             "children": [
+               { "name": "label", "widget": "text", "text": "", "fontSize": 10,
+                 "tint": "@label", "zIndex": 122 } ] }
+  },
+
+  "root": {
+    "name": "menu", "visible": false,
+    "children": [
+      { "name": "panel", "widget": "box", "abs": [170, 100], "width": 300, "height": 200,
+        "color": "@paper", "alpha": 0.94, "borderWidth": 1, "borderColor": "@frame",
+        "dir": "column", "mainAlign": "center", "crossAlign": "center",
+        "pad": [10, 12, 10, 12], "gap": 6, "zIndex": 120,
+        "children": [
+          { "name": "title", "widget": "text", "text": "メニュー", "fontSize": 12,
+            "tint": "@label", "zIndex": 121 },
+          { "name": "slot0", "use": "row" },
+          { "name": "slot1", "use": "row" },
+          { "name": "slot2", "use": "row" },
+          { "name": "slot3", "use": "row" },
+          { "name": "slot4", "use": "row" },
+          { "name": "slot5", "use": "row" }
+        ] }
+    ]
+  }
+}

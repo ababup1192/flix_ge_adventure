@@ -1,0 +1,7 @@
+{
+  "json.schemas": [
+    { "fileMatch": ["*.ui.json"], "url": "./docs/ui.schema.json" },
+    { "fileMatch": ["*.scene.json"], "url": "./docs/scene.schema.json" },
+    { "fileMatch": ["chara.json", "items.json"], "url": "./docs/chara.schema.json" }
+  ]
+}

@@ -1,0 +1,41 @@
+{
+  "$schema": "../docs/chara.schema.json",
+  "version": 1,
+  "//": "キャラの見た目の宣言。dx/dy は足元中心からのずれ、dz は奥行きからのずれ。色は \"@名前\"。",
+  "sprites": {
+    "player": [
+      { "//": "影", "part": "box", "dx": 0, "dy": 5, "w": 18, "h": 6, "color": "@black", "dz": -1 },
+      { "//": "胴", "part": "box", "dx": 0, "dy": 0, "w": 14, "h": 12, "color": "@white", "rounded": 3 },
+      { "//": "頭", "part": "box", "dx": 0, "dy": -10, "w": 12, "h": 10, "color": "@white", "rounded": 4, "dz": 1 },
+      { "//": "目は視線の向きに寄る", "part": "box", "dx": -2.5, "dy": -10, "w": 2, "h": 3, "color": "@blue", "dz": 2, "facing": { "x": 2, "y": 1.5 } },
+      { "part": "box", "dx": 2.5, "dy": -10, "w": 2, "h": 3, "color": "@blue", "dz": 2, "facing": { "x": 2, "y": 1.5 } }
+    ],
+    "master": [
+      { "//": "影", "part": "box", "dx": 0, "dy": 5, "w": 18, "h": 6, "color": "@black", "dz": -1 },
+      { "//": "ベスト", "part": "box", "dx": 0, "dy": 0, "w": 14, "h": 12, "color": "@navy", "rounded": 3 },
+      { "//": "エプロン", "part": "box", "dx": 0, "dy": 2, "w": 10, "h": 7, "color": "@silver", "dz": 1 },
+      { "//": "蝶ネクタイ", "part": "box", "dx": 0, "dy": -4, "w": 4, "h": 2, "color": "@red", "dz": 1 },
+      { "//": "顔", "part": "box", "dx": 0, "dy": -10, "w": 12, "h": 10, "color": "@white", "rounded": 4, "dz": 1 },
+      { "//": "髪", "part": "box", "dx": 0, "dy": -14, "w": 12, "h": 4, "color": "@gray", "rounded": 2, "dz": 2 },
+      { "//": "口ひげ", "part": "box", "dx": 0, "dy": -7, "w": 6, "h": 2, "color": "@gray", "dz": 2 },
+      { "part": "box", "dx": -2.5, "dy": -10, "w": 2, "h": 3, "color": "@black", "dz": 2 },
+      { "part": "box", "dx": 2.5, "dy": -10, "w": 2, "h": 3, "color": "@black", "dz": 2 }
+    ],
+    "cat": [
+      { "//": "影", "part": "box", "dx": 0, "dy": 3, "w": 20, "h": 5, "color": "@black", "dz": -1 },
+      { "//": "しっぽ", "part": "line", "dx": 8, "dy": 1, "tx": 15, "ty": -7, "width": 2, "color": "@gray" },
+      { "//": "体(すわり)", "part": "box", "dx": 0, "dy": -3, "w": 15, "h": 11, "color": "@gray", "rounded": 5 },
+      { "//": "胸元", "part": "box", "dx": 0, "dy": 0, "w": 7, "h": 5, "color": "@silver", "rounded": 2, "dz": 1 },
+      { "//": "頭", "part": "circle", "dx": 0, "dy": -12, "r": 6, "color": "@gray", "dz": 1 },
+      { "//": "耳", "part": "box", "dx": -4, "dy": -18, "w": 4, "h": 4, "color": "@gray", "dz": 1 },
+      { "part": "box", "dx": 4, "dy": -18, "w": 4, "h": 4, "color": "@gray", "dz": 1 },
+      { "//": "耳の内側", "part": "box", "dx": -4, "dy": -17, "w": 2, "h": 2, "color": "@pink", "dz": 2 },
+      { "part": "box", "dx": 4, "dy": -17, "w": 2, "h": 2, "color": "@pink", "dz": 2 },
+      { "//": "目", "part": "box", "dx": -2.5, "dy": -12, "w": 2, "h": 2, "color": "@yellow", "dz": 2 },
+      { "part": "box", "dx": 2.5, "dy": -12, "w": 2, "h": 2, "color": "@yellow", "dz": 2 },
+      { "//": "鼻", "part": "box", "dx": 0, "dy": -10, "w": 2, "h": 1, "color": "@pink", "dz": 2 },
+      { "//": "ひげ", "part": "line", "dx": -3, "dy": -10, "tx": -9, "ty": -11, "width": 1, "color": "@silver", "dz": 2 },
+      { "part": "line", "dx": 3, "dy": -10, "tx": 9, "ty": -11, "width": 1, "color": "@silver", "dz": 2 }
+    ]
+  }
+}

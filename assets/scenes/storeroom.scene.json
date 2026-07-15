@@ -1,0 +1,29 @@
+{
+  "$schema": "../../docs/scene.schema.json",
+  "version": 1,
+  "//": "うら路地の奥の倉庫。奥の木箱(chest)を調べると古いコインが手に入る。",
+  "name": "storeroom",
+  "label": "倉庫",
+  "floor": "@navy",
+  "shade": 0.5,
+  "spawn": { "x": 320, "y": 340 },
+  "entities": [
+    { "kind": "wall", "x": 0,   "y": 40,  "w": 640, "h": 14 },
+    { "//": "下壁はうら路地への隙間(x300..340)を挟んで 2 分割",
+      "kind": "wall", "x": 0,   "y": 386, "w": 300, "h": 14 },
+    { "kind": "wall", "x": 340, "y": 386, "w": 300, "h": 14 },
+    { "kind": "wall", "x": 0,   "y": 40,  "w": 14,  "h": 360 },
+    { "kind": "wall", "x": 626, "y": 40,  "w": 14,  "h": 360 },
+
+    { "//": "奥の木箱が chest。手前の spot を調べる",
+      "kind": "prop", "x": 320, "y": 80,  "shape": "crate" },
+    { "kind": "spot", "x": 300, "y": 94,  "w": 40, "h": 26, "dialog": "chest" },
+
+    { "kind": "prop", "x": 120, "y": 130, "shape": "crate" },
+    { "kind": "prop", "x": 520, "y": 300, "shape": "crate" },
+    { "kind": "prop", "x": 90,  "y": 320, "shape": "lamp" },
+
+    { "kind": "door", "x": 300, "y": 386, "w": 40, "h": 14,
+      "goto": "street", "at": { "x": 320, "y": 185 } }
+  ]
+}

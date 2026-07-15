@@ -1,0 +1,32 @@
+{
+  "$schema": "../../docs/scene.schema.json",
+  "version": 1,
+  "//": "喫茶マゼンタ(1 画面)。上 40px は場所バナー帯。壁は外周 + カウンター。",
+  "name": "cafe",
+  "label": "喫茶マゼンタ",
+  "floor": "@purple",
+  "spawn": { "x": 320, "y": 300 },
+  "entities": [
+    { "kind": "wall", "x": 0,   "y": 40,  "w": 640, "h": 14 },
+    { "kind": "wall", "x": 0,   "y": 386, "w": 640, "h": 14 },
+    { "kind": "wall", "x": 0,   "y": 40,  "w": 14,  "h": 360 },
+    { "kind": "wall", "x": 626, "y": 40,  "w": 14,  "h": 120 },
+    { "kind": "wall", "x": 626, "y": 240, "w": 14,  "h": 160 },
+
+    { "kind": "wall", "x": 80,  "y": 120, "w": 200, "h": 16 },
+    { "kind": "prop", "x": 120, "y": 96,  "shape": "counter" },
+    { "kind": "prop", "x": 138, "y": 88,  "shape": "coin", "flag": "ending",
+      "//": "エンディング後にカウンターへ飾られる" },
+    { "kind": "prop", "x": 200, "y": 96,  "shape": "lamp" },
+
+    { "kind": "prop", "x": 160, "y": 240, "shape": "table" },
+    { "kind": "prop", "x": 360, "y": 220, "shape": "table" },
+    { "kind": "prop", "x": 470, "y": 300, "shape": "plant" },
+    { "kind": "prop", "x": 90,  "y": 330, "shape": "rug" },
+
+    { "kind": "npc",  "x": 170, "y": 90, "name": "店主", "dialog": "start", "sprite": "master" },
+
+    { "kind": "door", "x": 626, "y": 160, "w": 14, "h": 80,
+      "goto": "street", "at": { "x": 60, "y": 200 } }
+  ]
+}

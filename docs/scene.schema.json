@@ -1,0 +1,58 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "scene.schema.json",
+  "title": "flix_pc98_adventure scene",
+  "description": "部屋の宣言。kind ごとのフィールドの意味はゲーム(Scene.flix)が解釈する。'//' で始まるキーはコメント。",
+  "type": "object",
+  "properties": {
+    "$schema": { "type": "string" },
+    "version": { "type": "integer", "enum": [1] },
+    "name":    { "type": "string", "description": "部屋の識別名(door の goto が参照)" },
+    "label":   { "type": "string", "description": "画面のバナーに出す表示名" },
+    "floor":   { "$ref": "#/$defs/paletteColor", "description": "床の色" },
+    "shade":   { "type": "number", "minimum": 0, "maximum": 1, "description": "部屋の薄暗さ(0 = 明るい)" },
+    "spawn":   { "$ref": "#/$defs/point" },
+    "entities": { "type": "array", "items": { "$ref": "#/$defs/entity" } }
+  },
+  "required": ["name", "label", "floor", "spawn"],
+  "patternProperties": { "^//": {} },
+  "$defs": {
+    "point": {
+      "type": "object",
+      "properties": { "x": { "type": "number" }, "y": { "type": "number" } },
+      "required": ["x", "y"]
+    },
+    "paletteColor": { "type": "string", "pattern": "^@.+$",
+                      "description": "\"@名前\" — Palette.flix の 16 色(black/navy/blue/cyan/aqua/green/lime/red/orange/yellow/magenta/pink/purple/gray/silver/white)" },
+    "entity": {
+      "type": "object",
+      "properties": {
+        "kind": { "type": "string", "enum": ["wall", "prop", "npc", "door", "spot"] },
+        "x": { "type": "number" }, "y": { "type": "number" },
+        "w": { "type": "number" }, "h": { "type": "number" },
+        "shape": { "type": "string", "enum": ["table", "counter", "plant", "crate", "lamp", "rug", "trashcan", "bag", "window", "coin"] },
+        "name": { "type": "string" },
+        "dialog": { "type": "string", "description": "話しかけたとき開く台本の節名(World.sections)" },
+        "sprite": { "type": "string", "description": "chara.json の sprites の名前" },
+        "goto": { "type": "string", "description": "遷移先の部屋 name" },
+        "at": { "$ref": "#/$defs/point", "description": "遷移先でのプレイヤー位置" },
+        "flag": { "type": "string", "description": "door: 開くまで閉まる / prop: 立つまで存在しない" },
+        "until": { "type": "string", "description": "このフラグが立ったら spot は用済み(調べる判定ごと消える)" }
+      },
+      "required": ["kind", "x", "y"],
+      "patternProperties": { "^//": {} },
+      "allOf": [
+        { "if": { "properties": { "kind": { "const": "wall" } } },
+          "then": { "required": ["w", "h"] } },
+        { "if": { "properties": { "kind": { "const": "prop" } } },
+          "then": { "required": ["shape"] } },
+        { "if": { "properties": { "kind": { "const": "npc" } } },
+          "then": { "required": ["name", "dialog", "sprite"] } },
+        { "if": { "properties": { "kind": { "const": "door" } } },
+          "then": { "required": ["w", "h", "goto", "at"] } },
+        { "if": { "properties": { "kind": { "const": "spot" } } },
+          "then": { "required": ["w", "h", "dialog"] } }
+      ]
+    }
+  }
+}

@@ -1,0 +1,35 @@
+#
+# An unexpected error has been detected by the Flix compiler:
+#
+#   Duplicate JVM class names: Main (unknown:1:1)
+#
+# This is a bug in the Flix compiler. Please report it here:
+#
+# https://github.com/flix/flix/issues
+#
+# -- Flix Compiler --
+#
+# Flix Version : 0.75.1
+#   incremental: All
+#
+# -- Java Virtual Machine --
+#
+# JVM Version  : 21.0.11 (2026-04-21)
+# JVM Vendor   : Azul Systems, Inc.
+# JAVA_HOME    : /nix/store/bp2gjhd8vfyv2hg0i90sba2wp47vvflg-zulu-ca-jdk-21.0.11/Library/Java/JavaVirtualMachines/zulu-21.jdk/Contents/Home
+# System       : Mac OS X (26.5.1)
+#
+# -- Stack Trace --
+ca.uwaterloo.flix.util.InternalCompilerException: Duplicate JVM class names: Main (unknown:1:1)
+	at ca.uwaterloo.flix.language.phase.jvm.CodeGen$.$anonfun$run$1(CodeGen.scala:163)
+	at ca.uwaterloo.flix.api.Flix.phase(Flix.scala:793)
+	at ca.uwaterloo.flix.language.phase.jvm.CodeGen$.run(CodeGen.scala:179)
+	at ca.uwaterloo.flix.api.Flix.codeGen(Flix.scala:689)
+	at ca.uwaterloo.flix.api.Bootstrap$Steps$.compile(Bootstrap.scala:1186)
+	at ca.uwaterloo.flix.api.Bootstrap.build(Bootstrap.scala:454)
+	at ca.uwaterloo.flix.api.Bootstrap.test(Bootstrap.scala:861)
+	at ca.uwaterloo.flix.Main$.$anonfun$main$16(Main.scala:333)
+	at ca.uwaterloo.flix.util.Result.flatMap(Result.scala:63)
+	at ca.uwaterloo.flix.Main$.main(Main.scala:330)
+	at ca.uwaterloo.flix.Main.main(Main.scala)
+

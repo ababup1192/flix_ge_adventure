@@ -1,0 +1,31 @@
+{
+  "$schema": "../docs/chara.schema.json",
+  "version": 1,
+  "//": "アイテムアイコンの宣言(chara.json と同じ形式)。原点はもちものスロットの中心で、パーツは ±12px に収める。",
+  "sprites": {
+    "煮干し": [
+      { "//": "体(ほぼ一直線の細身)", "part": "line", "dx": -8, "dy": 0, "tx": 5, "ty": -1, "width": 4, "color": "@silver" },
+      { "//": "背中の焼け色", "part": "line", "dx": -7, "dy": -1.5, "tx": 4, "ty": -2.3, "width": 1.2, "color": "@gray", "dz": 1 },
+      { "//": "腹の光", "part": "line", "dx": -6, "dy": 1, "tx": 3, "ty": 0.5, "width": 1.5, "color": "@white", "dz": 1 },
+      { "//": "尾びれ(二叉・体と同色でつなぐ)", "part": "line", "dx": 5, "dy": -1, "tx": 9.5, "ty": -4, "width": 2, "color": "@silver" },
+      { "part": "line", "dx": 5, "dy": -1, "tx": 9.5, "ty": 1.5, "width": 2, "color": "@silver" },
+      { "//": "頭", "part": "circle", "dx": -8.5, "dy": 0, "r": 2.8, "color": "@silver" },
+      { "//": "目", "part": "box", "dx": -9, "dy": -0.7, "w": 1.5, "h": 1.5, "color": "@black", "dz": 2 }
+    ],
+    "ふるい鍵": [
+      { "//": "頭", "part": "circle", "dx": -6, "dy": 0, "r": 4, "color": "@yellow" },
+      { "//": "頭の穴", "part": "circle", "dx": -6, "dy": 0, "r": 1.5, "color": "@black", "dz": 1 },
+      { "//": "軸", "part": "box", "dx": 2, "dy": 0, "w": 12, "h": 2, "color": "@yellow" },
+      { "//": "歯", "part": "box", "dx": 6, "dy": 3, "w": 2, "h": 4, "color": "@yellow" },
+      { "part": "box", "dx": 3, "dy": 2.5, "w": 2, "h": 3, "color": "@yellow" }
+    ],
+    "古いコイン": [
+      { "//": "縁(リム)", "part": "circle", "dx": 0, "dy": 0, "r": 10, "color": "@orange" },
+      { "//": "面", "part": "circle", "dx": 0, "dy": 0, "r": 8, "color": "@yellow", "dz": 1 },
+      { "//": "刻印の輪", "part": "circle", "dx": 0, "dy": 0, "r": 6.5, "color": "@orange", "dz": 2 },
+      { "part": "circle", "dx": 0, "dy": 0, "r": 5, "color": "@yellow", "dz": 3 },
+      { "//": "古銭風の四角穴", "part": "box", "dx": 0, "dy": 0, "w": 4.5, "h": 4.5, "color": "@navy", "dz": 4 },
+      { "//": "つや", "part": "line", "dx": -5, "dy": -6.5, "tx": -2, "ty": -8.5, "width": 1.5, "color": "@white", "dz": 5 }
+    ]
+  }
+}

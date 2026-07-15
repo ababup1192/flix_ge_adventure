@@ -1,0 +1,29 @@
+{
+  "$schema": "../../docs/ui.schema.json",
+  "version": 1,
+  "//": "会話窓(640×400 用・PC-98 風の罫線ウィンドウ)。本文は NovelKit.body が RichText.place で描く。クリックで進む(meta: novel/advance)。色は Palette.flix と同じ 16 色から。",
+  "defaultFont": "default",
+
+  "palette": {
+    "paper":  { "rgb": [0.0, 0.0, 0.533] },
+    "frame":  { "rgb": [0.933, 0.933, 1.0] },
+    "accent": { "rgb": [0.933, 0.867, 0.267] },
+    "hint":   { "rgb": [0.533, 0.533, 0.667] }
+  },
+
+  "root": {
+    "name": "novel_dialog", "visible": false,
+    "children": [
+      { "name": "panel", "widget": "box", "abs": [16, 312], "width": 608, "height": 76,
+        "color": "@paper", "borderWidth": 1, "borderColor": "@frame",
+        "zIndex": 100, "meta": "novel/advance",
+        "dir": "column", "pad": [12, 6, 12, 6],
+        "children": [
+          { "name": "speaker", "widget": "text", "text": "", "fontSize": 10,
+            "tint": "@accent", "zIndex": 102 },
+          { "name": "hint", "widget": "text", "text": "▼ click / Z", "fontSize": 8,
+            "tint": "@hint", "zIndex": 102, "abs": [524, 58] }
+        ] }
+    ]
+  }
+}
