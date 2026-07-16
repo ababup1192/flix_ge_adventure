@@ -21,12 +21,46 @@
   現在の消費者(メニュー = firstTap / 移動 = fold with zero)には恩恵が無い。
   導入の合図 = 「非空前提の下流関数(同時押しの優先度解決など)が実在したとき」— shooting で再評価。
 
+## ✅ hit 語彙 — 昇格完了(2026-07-16)
+
+エンジンに **Hit**(HitShape circle/box + オフセット・3 種 overlap 境界 strict 統一・Body/照会 4 口・
+toCollisionShape の橋)と **HitDoc**(hitbox.json codec・required はゲームが渡す)と
+**JsonCompat.sheetAt** が昇格。実証 3 本: shooting(本籍・ゲーム側 −472 行で乗せ替え・bench 一致)、
+platformer(照会型の敵接触/踏み + H 表示・148 テスト・bake 一致)、breakout(橋で Physics2D へ・
+39 テスト・bake 一致)。
+
+**裁定で確定した規則**(語彙の純度を守る線引き):
+1. 錨(原点)は絵に従う(STG=中心、ADV=足元)
+2. **JSON に置くのは種族寸法だけ**。レイアウト導出・個体の寸法はコードや scene/level の領分
+   — breakout の block(格子の割り算 32.222…)を JSON に書いたのは違反として巻き戻した
+3. 照会(overlaps/firstHit)が本籍。解決系(Physics2D)への適用は toCollisionShape の橋で**任意**
+4. 見送り(導入の合図つき): 複数形状の物理解決対応 = 押し出したい compound が実在したら /
+   物性(反発係数等)の JSON 化 = hit とは別の表として
+5. 残作業: adventure の bodySize/propSolid 置換(S6 の残り)、v0.3.3 リリース(公開 v0.3.2 に
+   Hit/HitDoc は未収載)、Key enum への F2〜F7 追加
+
+## hit 語彙の実証結果(flix_ge_shooting・2026-07-16)— 昇格判断材料
+
+- **両ジャンルで通用の見込み**: STG で circle+box の複数形状(自機の小コア・turret の土台+頭・
+  ミサイル先端のみ)が hitbox.json の編集だけで成立。境界 strict(接するは外)をエンジンの円判定と
+  突き合わせて固定済み。ADV 側(bodySize/propSolid の置換)は次バッチで確認 → 揃えば昇格
+- **昇格する形**: Hitbox.HitShape(circle/box + dx/dy)+ 3 種 overlap + Body/overlaps/firstHit/
+  hits/anyHit。**原点の錨は「絵と同じ」規則**(STG=中心、ADV=足元)。意味論(非貫通・無敵・
+  レイヤー)はゲーム側のまま
+- **同時に昇格したい周辺**: (a)「名前 → 添字付き判別配列の Sheet」parse 骨格が Scene/CharaSprite/
+  HitJson の 3 例目 — JsonCompat.sheetAt 相当へ (b) Key enum に F2〜F7 が無い(デバッグトグルを
+  H に迂回した) (c) デバッグ重ね描き(半透明の形状表示)は View 側 30 行なので昇格不要と判断
+- **エンジン Collision.detectCollisions(格子)は未使用**: 現行の弾数ではリスト総当たりで十分。
+  導入の合図 = 弾・敵が数百のオーダーになったとき
+
 ## 次バッチの筆頭候補
 
 - **CRT ポストプロセス(画面効果パス)**: RGB サブピクセルマスク + 走査線を各ドットへ乗算で。
   GL は FBO + 全画面シェーダ、SoftRaster は最終画像へ同式のピクセルループ(ユーザー要望・仕様合意済み)
 - **App.Frame に mouseMoved**: 「前フレームの mouse を World に持って比較」の定型 3 行が全ゲーム共通
-- **UiMenu の cursor / selection 語彙統一**(所有モデルの一本化)
+- **UiMenu の cursor / selection 語彙統一**(所有モデルの一本化)。あわせて moveCursor の
+  「端で回り込む」に対し「端で停止(クランプ)」の変種が無い — liars_room のメモ UI が
+  このため乗り換え不能だった(examples 反映で実測)
 - **hitIndexIn とクリック経路の一本化**: カーソル(並び index)と meta N の二重定義を、クリックも
   hitIndexIn に寄せて解消(meta=None の選べない行が混ざるメニューでずれる前に)
 
